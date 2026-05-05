@@ -54,6 +54,62 @@ public:
     : Root(nullptr), Size(0)
   { }
 
+  ~map()
+  {
+
+    NODE* cur = this->Root;
+
+
+    while (cur != nullptr){
+
+      NODE* temp = cur;
+      cur = cur->Next;
+      delete temp;
+    }
+
+
+  }
+
+
+
+   //copy constructor
+   map(const map& other)
+    : Root(nullptr), Size(0)
+  { 
+
+    NODE* cur = other.Root;
+    NODE* prev = nullptr;
+
+    while (cur != nullptr){
+
+      NODE * newNode = new NODE(cur->KV_pair.first, cur->KV_pair.second);
+
+
+      if (prev == nullptr){
+
+        this->Root = newNode;
+
+      } else{
+
+        prev->Next = newNode;
+      }
+
+      prev = newNode;
+      cur = cur->Next;
+      this->Size++;
+
+    }
+}
+
+
+
+
+
+
+
+
+
+
   //
   // size:
   //
@@ -143,7 +199,19 @@ public:
 
       // TODO:
 
-      return 0;  // change this to 1 when you have it working
+      if (prev == nullptr){
+
+        this->Root = cur->Next;
+
+      } else{
+
+        prev->Next = cur->Next; //cur = current node cur->Next = the node sfter current
+
+      }
+
+      delete cur;
+      this->Size = this->Size - 1;
+      return 1;  // change this to 1 when you have it working
     }
   }
 
@@ -164,14 +232,37 @@ private:
   class iterator {
   private:
     NODE* Ptr;
+    int MinValue;
 
   public:
     //
     // constructor:
     //
     iterator(NODE* ptr)
-      : Ptr(ptr)
+      : Ptr(ptr), MinValue(0)
     { }
+
+    iterator(NODE* ptr, int minvalue)
+      : Ptr(ptr), MinValue(minvalue)
+    { 
+
+
+
+        while (this->Ptr != nullptr){
+          if (this->Ptr == nullptr){
+            break;
+          } 
+          else if (this->Ptr->KV_pair.second >= this->MinValue){
+            break;
+          } 
+          else{
+            this->Ptr = this->Ptr->Next;
+          }
+      }
+    
+
+
+    }
 
     //
     // are two iterators == ?
@@ -201,14 +292,22 @@ private:
     //
     void operator++()
     {
-      if (this->Ptr == nullptr)
-        ;  // do nothing, we're at the end of the LL
-      else {
-        //
-        // advance to the next node!
-        //
-        this->Ptr = this->Ptr->Next;
+
+
+        while (this->Ptr != nullptr){
+          this->Ptr = this->Ptr->Next;
+
+          if (this->Ptr == nullptr){
+
+            break;
+
+          } 
+          else if (this->Ptr->KV_pair.second >= this->MinValue){
+
+            break;
+          } 
       }
+    
     }
 
     //
@@ -256,6 +355,11 @@ public:
   iterator begin()
   {
     return iterator(this->Root);
+  }
+
+  iterator begin(int minvalue){
+
+    return iterator(this->Root, minvalue);
   }
 
   //

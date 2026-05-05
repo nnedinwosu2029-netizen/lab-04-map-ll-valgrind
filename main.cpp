@@ -16,8 +16,8 @@
 #include <string>
 #include <cctype>
 
-#include <map>
-//#include "mapll.h"
+//#include <map>
+#include "mapll.h"
 
 using std::string;
 using std::cout;
@@ -51,7 +51,7 @@ bool is_int(string s)
   * @param animals is the map to print
   * @return nothing
   */
-void printall(std::map<string, int>& animals)
+void printall(map<string, int> animals)
 {
   //
   // NOTE: we are using foreach to loop through map. Requires
@@ -74,7 +74,10 @@ void printall(std::map<string, int>& animals)
   */
 int main()
 {
-  std::map<string, int> animals;
+
+  int count = 0;
+
+  map<string, int> animals;
 
   //
   // insert some animals to get started:
@@ -94,10 +97,14 @@ int main()
   //
   while (true) {
 
-    string type;
+    
 
+    string type;
     cout << ">> Enter a type of animal: ";
+    count++;
     cin >> type;
+
+  
 
     if (type == "$") {
       break;
@@ -123,16 +130,16 @@ int main()
       // object skips over the animals where value < min.
       //
       
-      cout << "TODO" << endl;
+      //cout << "TODO" << endl;
       
-      //auto iter = animals.begin(min);
-      //while (iter != animals.end()) {
-      //  
-      //   cout << "(" << iter->first << "," << iter->second << ") ";
-      //   
-      //   ++iter;
-      //}
-      //cout << endl;
+      auto iter = animals.begin(min);
+      while (iter != animals.end()) {
+        
+         cout << "(" << iter->first << "," << iter->second << ") ";
+         
+         ++iter;
+      }
+      cout << endl;
       
     }
     else if (type == "-") {  // delete:
@@ -156,13 +163,32 @@ int main()
     }
     else { // search for animal, output how many I own (if any):
 
-      cout << "I own " << animals[type] << " " << type << endl;
+
+      auto iter = animals.find(type); 
+      
+      if (iter == animals.end()){ 
+        cout << "I don't own any " << type << endl; 
+      } 
+      else { 
+        cout << "I own " << iter->second << " " << type << endl; 
+      }
+
+
+
+
+
+    //  cout << "I own " << animals[type] << " " << type << endl;
     
     }
 
+     
+
     cout << endl;
+
+    
 
   }//while
 
+  cout << "Count: " << count << endl;
   return 0;
 }
